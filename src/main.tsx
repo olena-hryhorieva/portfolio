@@ -22,19 +22,82 @@ const translations = {
       work: "Роботи",
       approach: "Метод",
       interiors: "Інтер’єри",
+      services: "Послуги",
       about: "Про мене",
       contact: "Контакти",
     },
     hero: {
-      eyebrow: "Меблі / Предмети / Візуальний напрям",
+      eyebrow: "Концепти меблів / AI-стейджинг товарів / Стилістика інтер’єру",
       firstName: "Олена",
       lastName: "Григор’єва",
-      role: "Концепт-дизайнерка меблів і стилістка інтер’єру",
+      role: "Концепт-дизайнерка меблів та AI-стилістка інтер’єру",
       intro:
-        "Створюю авторські концепції меблів та освітлення, показую предмети в інтер’єрі й оновлюю житлові простори за допомогою меблів, світла та декору.",
+        "Створюю авторські концепти меблів, показую реальні товари брендів у фотореалістичних інтер’єрних сценах і виконую віддалений стейджинг кімнат із реальним підбором товарів у США.",
       primaryCta: "Переглянути вибрані роботи",
-      secondaryCta: "Про мою практику",
+      secondaryCta: "Формати співпраці",
       portraitAlt: "Олена Григор’єва за столом з ескізом меблів",
+    },
+    services: {
+      eyebrow: "Послуги",
+      title: "Формати співпраці",
+      cards: [
+        {
+          id: "brand-pilot",
+          tag: "Для брендів меблів, світла та декору",
+          title: "Інтер’єрні сцени для каталогу та концепти меблів",
+          offers: [
+            {
+              name: "Предмет в інтер’єрі (5 сцен)",
+              meta: "3 дні",
+              detail:
+                "Перетворюю цехове або студійне фото вашого виробу на п’ять інтер’єрних сцен для картки товару, сайту й соцмереж — зі збереженням точних пропорцій, форми й фактури, без витрат на фотостудію.",
+            },
+            {
+              name: "Оновлення каталогу (15 сцен · 3–5 виробів)",
+              meta: "1 тиждень",
+              detail:
+                "Цілісна серія інтер’єрних кадрів для кількох бестселерів або варіантів оздоблення в єдиній стилістиці для онлайн-магазину й реклами.",
+            },
+            {
+              name: "Авторський концепт меблів",
+              meta: "Індивідуальний обсяг",
+              detail:
+                "Розроблення нового предмета або модульної системи рівня «Тихої галереї»: від ескізу до візуалізацій в інтер’єрі, палітри реальних матеріалів і ключових вузлів.",
+            },
+          ],
+          cta: "Запитати вартість проєкту",
+          href: "mailto:info@hryhorieva.space?subject=Brand%20Visuals%20%26%20Concepts%20Inquiry",
+        },
+        {
+          id: "room-sourcing",
+          tag: "Для житла під оренду та інтер’єрних студій",
+          title: "Віддалена стилізація кімнат і підбір товарів у США",
+          offers: [
+            {
+              name: "Оновлення Keep & Style",
+              meta: "2–3 дні",
+              detail:
+                "Візуальне оновлення на базі наявних меблів плюс до 10 реальних позицій із магазинів США з посиланнями, габаритами й цінами.",
+            },
+            {
+              name: "Повне оновлення кімнати та підбір",
+              meta: "3–4 дні",
+              detail:
+                "Концепція кімнати, рекомендації щодо розстановки та до 20 підібраних товарів із резервними замінами для ключових позицій.",
+            },
+            {
+              name: "Проєктна підтримка студій",
+              meta: "Проєктно / погодинно",
+              detail:
+                "Віддалена допомога дизайн-командам із візуальними концептами, мудбордами та підбором меблів і декору.",
+            },
+          ],
+          cta: "Обговорити проєкт і вартість",
+          href: "mailto:info@hryhorieva.space?subject=Room%20Styling%20%26%20Sourcing%20Inquiry",
+        },
+      ],
+      scope:
+        "Межі послуг: лише віддалені концепти меблів, візуалізація товарів, декорування та підбір меблів і декору (FF&E). Архітектурні креслення, перепланування й будівельні норми не входять у послугу.",
     },
     approach: {
       eyebrow: "Метод роботи",
@@ -68,7 +131,7 @@ const translations = {
       paragraphs: [
         "Мої ідеї часто починаються зі спостереження, культурного образу або форми, зафіксованої швидким ескізом. Далі я розвиваю концепцію через сценарій використання, силует, ергономіку й можливі матеріали.",
         "У своїх роботах я поєдную ручні ескізи, 3D-опрацювання у Blender та візуалізації за допомогою ШІ. Мені важливо показати, як форма, світло й матеріал предмета працюють у конкретному інтер’єрі.",
-        "Досвід у стилістиці й консультуванні щодо меблів у США навчив мене працювати з кольором, пропорціями та фактурою. В інтер’єрних проєктах я підбираю меблі, світло й декор, а у відео показую, як окремі зміни впливають на кімнату.",
+        "Досвід у візуальній стилістиці, міжнародному підборі та імпорті тканин і матеріалів, а також робота в американському преміальному ритейлі допомагають мені точно працювати з кольором, фактурою й пропорціями. В інтер’єрних проєктах я поєдную концепт-візуалізацію з реальним підбором товарів і короткими відео.",
       ],
       skillsLabel: "Основні навички та інструменти",
       skills: [
@@ -101,19 +164,82 @@ const translations = {
       work: "Work",
       approach: "Approach",
       interiors: "Interiors",
+      services: "Services",
       about: "About",
       contact: "Contact",
     },
     hero: {
-      eyebrow: "Furniture / Objects / Visual Direction",
+      eyebrow: "Furniture Concepts / AI Product Staging / Interior Styling",
       firstName: "Olena",
       lastName: "Hryhorieva",
-      role: "Furniture Concept Designer and Interior Stylist",
+      role: "Furniture Concept Designer & AI Interior Visual Stylist",
       intro:
-        "I design furniture and lighting concepts, visualize products in interiors, and refresh rooms through furniture, lighting and decor.",
+        "I design original furniture concepts, place real brand products into photorealistic interior scenes, and deliver remote room styling with real U.S. retail sourcing.",
       primaryCta: "View selected work",
-      secondaryCta: "About my practice",
+      secondaryCta: "Services & formats",
       portraitAlt: "Olena Hryhorieva at her desk with a furniture sketch",
+    },
+    services: {
+      eyebrow: "Services",
+      title: "How we can work together",
+      cards: [
+        {
+          id: "brand-pilot",
+          tag: "For Furniture & Lighting Brands",
+          title: "Product Scenes & Collection Concepts",
+          offers: [
+            {
+              name: "Product in Context (5 Interior Scenes)",
+              meta: "3 days",
+              detail:
+                "Turn a workshop or studio photo of your piece into five editorial room scenes for product pages, lookbooks and social media — preserving your exact shape, proportions and finish, with no photoshoot logistics.",
+            },
+            {
+              name: "Catalog Refresh Pack (15 Scenes · 3–5 Pieces)",
+              meta: "1 week",
+              detail:
+                "A cohesive set of interior visuals across multiple bestsellers or finishes, styled consistently for your online store and ad campaigns.",
+            },
+            {
+              name: "Original Furniture Concept",
+              meta: "Custom scope",
+              detail:
+                "A bespoke piece or modular system concept (like Quiet Gallery) developed from hand sketch through interior visuals, real material palette and key assembly details.",
+            },
+          ],
+          cta: "Request a quote",
+          href: "mailto:info@hryhorieva.space?subject=Brand%20Visuals%20%26%20Concepts%20Inquiry",
+        },
+        {
+          id: "room-sourcing",
+          tag: "For Rental Properties & Design Studios",
+          title: "Remote Room Styling & U.S. Sourcing",
+          offers: [
+            {
+              name: "Keep & Style Refresh",
+              meta: "2–3 days",
+              detail:
+                "Visual refresh around existing furniture plus up to 10 shoppable U.S. retail items with direct links, dimensions and current prices.",
+            },
+            {
+              name: "Full Room Refresh & Sourcing",
+              meta: "3–4 days",
+              detail:
+                "Complete room styling direction, layout notes and up to 20 sourced items with backup alternatives for key pieces.",
+            },
+            {
+              name: "Remote Studio Support",
+              meta: "Project-based",
+              detail:
+                "Project-based concept visualization, mood boards and furniture sourcing for interior design teams.",
+            },
+          ],
+          cta: "Discuss project & pricing",
+          href: "mailto:info@hryhorieva.space?subject=Room%20Styling%20%26%20Sourcing%20Inquiry",
+        },
+      ],
+      scope:
+        "Scope: remote furniture concepts, product visualization, interior styling and FF&E sourcing only. Architectural drawings, structural changes and building permits are outside scope.",
     },
     approach: {
       eyebrow: "Working method",
@@ -147,7 +273,7 @@ const translations = {
       paragraphs: [
         "My ideas often begin with an observation, a cultural reference, or a form captured in a quick sketch. I then develop the concept through its intended use, silhouette, ergonomics, and possible materials.",
         "My work combines hand sketches, concept modeling in Blender, and AI-assisted visualization. I use standalone images and room scenes to study how a product’s proportions, materials and finishes read in context.",
-        "My background in styling and U.S. furniture consulting informs how I choose color, materials and proportions. For room projects, I select furniture, lighting and decor, and use short videos to show how those choices change a space.",
+        "My background in visual styling, international textile & material sourcing, and U.S. luxury retail informs how I evaluate color, fabric feel and proportions. For room projects, I pair concept visuals with real shoppable sourcing and short makeover videos.",
       ],
       skillsLabel: "Core strengths and tools",
       skills: [
@@ -217,6 +343,7 @@ function App() {
           <nav aria-label={language === "uk" ? "Основна навігація" : "Primary navigation"}>
             <a href="#home-decor">{t.nav.work}</a>
             <a href="#interiors">{t.nav.interiors}</a>
+            <a href="#services">{t.nav.services}</a>
             <a className="approach-link" href="#approach">{t.nav.approach}</a>
             <a href="#about">{t.nav.about}</a>
             {!workOnly && <a href="#contact">{t.nav.contact}</a>}
@@ -255,7 +382,7 @@ function App() {
               <a className="button button-dark" href="#home-decor">
                 {t.hero.primaryCta} <Arrow down />
               </a>
-              <a className="text-link" href="#about">
+              <a className="text-link" href="#services">
                 {t.hero.secondaryCta} <Arrow />
               </a>
             </div>
@@ -273,6 +400,38 @@ function App() {
         </section>
 
         <SelectedWork language={language} asset={asset} />
+
+        <section className="services section-shell" id="services" aria-labelledby="services-title">
+          <div className="section-heading">
+            <p className="eyebrow">{t.services.eyebrow}</p>
+            <h2 id="services-title">{t.services.title}</h2>
+          </div>
+          <div className="services-grid">
+            {t.services.cards.map((card) => (
+              <article className="service-card" key={card.id}>
+                <p className="service-tag">{card.tag}</p>
+                <h3>{card.title}</h3>
+                <ul className="service-offers">
+                  {card.offers.map((offer) => (
+                    <li key={offer.name}>
+                      <div className="service-offer-head">
+                        <strong>{offer.name}</strong>
+                        <span className="service-offer-meta">{offer.meta}</span>
+                      </div>
+                      <p>{offer.detail}</p>
+                    </li>
+                  ))}
+                </ul>
+                {!workOnly && (
+                  <a className="text-link service-cta" href={card.href}>
+                    {card.cta} <Arrow />
+                  </a>
+                )}
+              </article>
+            ))}
+          </div>
+          <p className="services-scope">{t.services.scope}</p>
+        </section>
 
         <section className="approach section-shell" id="approach" aria-labelledby="approach-title">
           <div className="section-heading">

@@ -30,14 +30,8 @@ const labels = {
     wardrobeDownload: "Download PDF",
     concept: "AI-assisted visualization",
     sketch: "Original hand sketch",
-    stylingTitle: "Fashion Styling & Visual Direction",
-    stylingDescription:
-      "A selection of editorial shoots, personal styling, visual transformations, and work for television. Experience with silhouette, color, and texture continues to inform my approach to materials, objects, and interior atmosphere.",
-    stylingPhotoAlt: "Four editorial fashion photographs with teal accents",
-    openStylingPdf: "View PDF",
-    downloadStylingPdf: "Download PDF",
     interiors: "Interior styling",
-    apartment: "Berezniaky Rental Apartment",
+    apartment: "Kyiv Rental Apartment",
     apartmentDescription: "I prepared this Kyiv apartment for rental in 2019 by refreshing the existing furniture with textiles, lighting and decor. I had designed the kitchen during an earlier renovation. These are archival photos of the actual apartment.",
     rentalResult: "Rented on the second viewing at 20% above market rent.",
     before: "Before styling",
@@ -87,14 +81,8 @@ const labels = {
     wardrobeDownload: "Завантажити PDF",
     concept: "Візуалізація за допомогою ШІ",
     sketch: "Авторський ескіз",
-    stylingTitle: "Мода, стилістика образів",
-    stylingDescription:
-      "Добірка редакційних зйомок, персональних образів, візуальних перевтілень і роботи для телебачення. Досвід із силуетом, кольором і фактурою поглиблює мій підхід до матеріалів, предметів та атмосфери інтер’єру.",
-    stylingPhotoAlt: "Чотири кадри з модної зйомки з бірюзовими акцентами",
-    openStylingPdf: "Переглянути PDF",
-    downloadStylingPdf: "Завантажити PDF",
     interiors: "Стилістика інтер’єру",
-    apartment: "Квартира під оренду на Березняках",
+    apartment: "Квартира під оренду в Києві",
     apartmentDescription: "У 2019 році я підготувала київську квартиру до оренди й освіжила простір текстилем, світлом і декором. Кухню спроєктувала під час попереднього ремонту. Тут показані архівні фото реальної квартири.",
     rentalResult: "Квартиру здали після другого перегляду за ціною на 20% вищою за ринкову.",
     before: "До оновлення",
@@ -354,37 +342,6 @@ export function SelectedWork({ language, asset }: {
               </article>
             ))}
           </div>
-        </div>
-      </section>
-
-      <section className="portfolio-paths section-shell" id="portfolio" aria-labelledby="styling-title">
-        <div className="styling-path">
-          <div className="styling-copy">
-            <h2 id="styling-title">{t.stylingTitle}</h2>
-            <p>{t.stylingDescription}</p>
-            <div className="card-actions">
-              <a
-                className="button button-light"
-                href={asset("files/olena-hryhorieva-styling-portfolio.pdf")}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {t.openStylingPdf} <span aria-hidden="true">↗</span>
-              </a>
-              <a
-                className="small-link"
-                href={asset("files/olena-hryhorieva-styling-portfolio.pdf")}
-                download
-              >
-                {t.downloadStylingPdf} <span aria-hidden="true">↓</span>
-              </a>
-            </div>
-          </div>
-          {renderPhoto([{
-            file: "fashion-styling-page-3",
-            alt: t.stylingPhotoAlt,
-            dimensions: { width: 1060, height: 1500 },
-          }], 0, "styling-photo")}
         </div>
       </section>
 

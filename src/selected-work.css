@@ -5,11 +5,10 @@
 
 #home-decor,
 #interiors,
-#portfolio,
 #berezniaky,
 #makeover-videos,
 .object-card {
-  scroll-margin-top: 96px;
+  scroll-margin-top: 108px;
 }
 
 .selected-work-heading {
@@ -50,6 +49,12 @@
 .room-case .room-result {
   color: var(--terracotta-deep);
   font-weight: 600;
+}
+
+.room-case + .room-case {
+  margin-top: clamp(54px, 7vw, 88px);
+  padding-top: clamp(44px, 6vw, 72px);
+  border-top: 1px solid var(--line);
 }
 
 .selected-work figure {

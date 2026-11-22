@@ -206,6 +206,7 @@ nav a:focus-visible,
   box-shadow: var(--shadow);
 }
 
+.services,
 .approach,
 .about,
 .contact {
@@ -213,10 +214,8 @@ nav a:focus-visible,
   border-top: 1px solid var(--line);
 }
 
-.portfolio-paths {
-  padding-block: clamp(56px, 6.5vw, 94px);
-  border-top: 1px solid var(--line);
-  scroll-margin-top: 77px;
+#services {
+  scroll-margin-top: 96px;
 }
 
 .section-heading h2,
@@ -230,69 +229,85 @@ nav a:focus-visible,
   line-height: 0.95;
 }
 
-.styling-path {
+.services-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(24px, 4vw, 48px);
-  max-width: clamp(760px, calc(125svh - 50px), 1060px);
-  margin-inline: auto;
+  gap: clamp(20px, 3vw, 38px);
+  margin-top: 52px;
 }
 
-.styling-copy {
+.service-card {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding-block: clamp(24px, 3.1vw, 40px);
-  padding-inline: clamp(20px, 2.6vw, 34px);
-  background: var(--lilac);
-  color: #2f2732;
+  padding: clamp(24px, 3vw, 38px);
+  border: 1px solid var(--line);
+  background: var(--cream);
 }
 
-.styling-copy h2 {
-  margin: 0 0 16px;
+.service-tag {
+  margin: 0 0 12px;
+  color: var(--terracotta-deep);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.service-card h3 {
+  margin: 0;
   font-family: var(--serif);
-  font-size: clamp(30px, 3vw, 36px);
-  line-height: 1.03;
+  font-size: clamp(26px, 2.8vw, 34px);
+  font-weight: 600;
+  line-height: 1.1;
   text-wrap: balance;
 }
 
-.styling-copy p {
-  margin: 0;
-  font-size: 16px;
-  opacity: 0.86;
-}
-
-.styling-copy .card-actions {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 14px 18px;
-  margin-top: 24px;
-}
-
-.styling-photo {
-  margin: 0;
-  background: #fff;
-}
-
-.styling-photo .gallery-photo-button {
+.service-offers {
   display: grid;
-  height: 100%;
-  align-items: center;
+  gap: 20px;
+  margin: 26px 0 0;
+  padding: 22px 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
 }
 
-.styling-photo img {
-  display: block;
-  width: 100%;
-  height: auto;
+.service-offer-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px 14px;
 }
 
-.availability {
-  padding: 7px 12px;
-  border: 1px solid rgba(47, 39, 50, 0.32);
-  border-radius: 999px;
-  font-size: 12px;
+.service-offer-head strong {
+  font-size: 16px;
   font-weight: 600;
+}
+
+.service-offer-meta {
+  color: var(--terracotta-deep);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.service-offers p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.service-cta {
+  align-self: flex-start;
+  margin-top: auto;
+  padding-top: 26px;
+}
+
+.services-scope {
+  max-width: 780px;
+  margin: 26px 0 0;
+  color: var(--muted);
+  font-size: 14px;
 }
 
 .method-grid {
@@ -427,7 +442,8 @@ a:focus-visible {
     font-size: clamp(54px, 8vw, 78px);
   }
 
-  .about {
+  .about,
+  .services-grid {
     grid-template-columns: 1fr;
   }
 
@@ -480,16 +496,11 @@ a:focus-visible {
     left: 24px;
   }
 
+  .services,
   .approach,
   .about,
   .contact {
     padding-block: 82px;
-  }
-
-  .styling-path {
-    grid-template-columns: minmax(0, 1fr);
-    grid-auto-rows: 1fr;
-    width: min(90%, 440px);
   }
 
   .method-grid {
