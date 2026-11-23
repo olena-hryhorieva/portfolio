@@ -130,7 +130,7 @@ const translations = {
       title: "Візуальне мислення, спрямоване до матеріальної форми.",
       paragraphs: [
         "Мої ідеї часто починаються зі спостереження, культурного образу або форми, зафіксованої швидким ескізом. Далі я розвиваю концепцію через сценарій використання, силует, ергономіку й можливі матеріали.",
-        "У своїх роботах я поєдную ручні ескізи, 3D-опрацювання у Blender та візуалізації за допомогою ШІ. Мені важливо показати, як форма, світло й матеріал предмета працюють у конкретному інтер’єрі.",
+        "У своїх роботах я поєдную ручні ескізи, концепт-моделювання у 3D-програмах та візуалізації за допомогою ШІ. Мені важливо показати, як форма, світло й матеріал предмета працюють у конкретному інтер’єрі.",
         "Досвід у візуальній стилістиці, міжнародному підборі та імпорті тканин і матеріалів, а також робота в американському преміальному ритейлі допомагають мені точно працювати з кольором, фактурою й пропорціями. В інтер’єрних проєктах я поєдную концепт-візуалізацію з реальним підбором товарів і короткими відео.",
       ],
       skillsLabel: "Основні навички та інструменти",
@@ -145,8 +145,6 @@ const translations = {
     contact: {
       eyebrow: "Контакти",
       title: "Від ідеї до продуманого предметного рішення.",
-      description:
-        "Відкрита до співпраці з меблевими брендами, інтер’єрними студіями та приватними клієнтами.",
     },
     footer: {
       copyright: "© 2026 Олена Григор’єва",
@@ -272,7 +270,7 @@ const translations = {
       title: "A visual eye moving toward tangible form.",
       paragraphs: [
         "My ideas often begin with an observation, a cultural reference, or a form captured in a quick sketch. I then develop the concept through its intended use, silhouette, ergonomics, and possible materials.",
-        "My work combines hand sketches, concept modeling in Blender, and AI-assisted visualization. I use standalone images and room scenes to study how a product’s proportions, materials and finishes read in context.",
+        "My work combines hand sketches, concept modeling in 3D software, and AI-assisted visualization. I use standalone images and room scenes to study how a product’s proportions, materials and finishes read in context.",
         "My background in visual styling, international textile & material sourcing, and U.S. luxury retail informs how I evaluate color, fabric feel and proportions. For room projects, I pair concept visuals with real shoppable sourcing and short makeover videos.",
       ],
       skillsLabel: "Core strengths and tools",
@@ -287,8 +285,6 @@ const translations = {
     contact: {
       eyebrow: "Contact",
       title: "From an idea to a thoughtful object.",
-      description:
-        "I work with furniture and home decor brands, interior design teams, and private clients.",
     },
     footer: {
       copyright: "© 2026 Olena Hryhorieva",
@@ -469,7 +465,6 @@ function App() {
         {!workOnly && <section className="contact section-shell" id="contact" aria-labelledby="contact-title">
           <p className="eyebrow">{t.contact.eyebrow}</p>
           <h2 id="contact-title">{t.contact.title}</h2>
-          <p>{t.contact.description}</p>
           <a className="email-link" href="mailto:info@hryhorieva.space">
             info@hryhorieva.space <Arrow />
           </a>
