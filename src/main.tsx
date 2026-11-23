@@ -32,7 +32,7 @@ const translations = {
       lastName: "Григор’єва",
       role: "Концепт-дизайнерка меблів та AI-стилістка інтер’єру",
       intro:
-        "Створюю авторські концепти меблів, показую реальні товари брендів у фотореалістичних інтер’єрних сценах і виконую віддалений стейджинг кімнат із реальним підбором товарів у США.",
+        "Створюю авторські концепти меблів, показую реальні товари брендів у фотореалістичних інтер’єрних сценах і виконую віддалений стейджинг кімнат із реальним підбором товарів.",
       primaryCta: "Переглянути вибрані роботи",
       secondaryCta: "Формати співпраці",
       portraitAlt: "Олена Григор’єва за столом з ескізом меблів",
@@ -71,13 +71,13 @@ const translations = {
         {
           id: "room-sourcing",
           tag: "Для житла під оренду та інтер’єрних студій",
-          title: "Віддалена стилізація кімнат і підбір товарів у США",
+          title: "Віддалена стилізація кімнат і підбір товарів",
           offers: [
             {
               name: "Оновлення Keep & Style",
               meta: "2–3 дні",
               detail:
-                "Візуальне оновлення на базі наявних меблів плюс до 10 реальних позицій із магазинів США з посиланнями, габаритами й цінами.",
+                "Візуальне оновлення на базі наявних меблів плюс до 10 реальних позицій у продажу з посиланнями, габаритами й цінами.",
             },
             {
               name: "Повне оновлення кімнати та підбір",
@@ -172,7 +172,7 @@ const translations = {
       lastName: "Hryhorieva",
       role: "Furniture Concept Designer & AI Interior Visual Stylist",
       intro:
-        "I design original furniture concepts, place real brand products into photorealistic interior scenes, and deliver remote room styling with real U.S. retail sourcing.",
+        "I design original furniture concepts, place real brand products into photorealistic interior scenes, and deliver remote room styling with real retail sourcing.",
       primaryCta: "View selected work",
       secondaryCta: "Services & formats",
       portraitAlt: "Olena Hryhorieva at her desk with a furniture sketch",
@@ -211,13 +211,13 @@ const translations = {
         {
           id: "room-sourcing",
           tag: "For Rental Properties & Design Studios",
-          title: "Remote Room Styling & U.S. Sourcing",
+          title: "Remote Room Styling & Retail Sourcing",
           offers: [
             {
               name: "Keep & Style Refresh",
               meta: "2–3 days",
               detail:
-                "Visual refresh around existing furniture plus up to 10 shoppable U.S. retail items with direct links, dimensions and current prices.",
+                "Visual refresh around existing furniture plus up to 10 shoppable retail items with direct links, dimensions and current prices.",
             },
             {
               name: "Full Room Refresh & Sourcing",
