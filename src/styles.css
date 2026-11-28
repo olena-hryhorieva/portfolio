@@ -137,42 +137,6 @@ nav a:focus-visible,
   font-size: 17px;
 }
 
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 22px;
-  align-items: center;
-  margin-top: 34px;
-}
-
-.button {
-  display: inline-flex;
-  min-height: 50px;
-  align-items: center;
-  justify-content: center;
-  gap: 22px;
-  padding: 13px 20px;
-  border: 1px solid transparent;
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: none;
-  transition: transform 160ms ease, background-color 160ms ease;
-}
-
-.button:hover {
-  transform: translateY(-2px);
-}
-
-.button-dark {
-  background: var(--ink);
-  color: var(--cream);
-}
-
-.button-light {
-  background: var(--cream);
-  color: var(--ink);
-}
-
 .text-link,
 .small-link {
   display: inline-flex;

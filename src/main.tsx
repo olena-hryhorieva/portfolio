@@ -24,7 +24,6 @@ const copy = {
     role: "Interior Stylist & FF&E Coordinator",
     intro:
       "Turning interior concepts into real rooms — pairing material sensibility and concept boards with scaled floor plans, retail sourcing, and clear budgets for design studios and residential spaces.",
-    primaryCta: "View selected work",
     portraitAlt: "Olena Hryhorieva at her desk with a furniture sketch",
   },
   approach: {
@@ -81,8 +80,8 @@ const copy = {
   },
 } as const;
 
-function Arrow({ down = false }: { down?: boolean }) {
-  return <span aria-hidden="true">{down ? "↓" : "↗"}</span>;
+function Arrow() {
+  return <span aria-hidden="true">↗</span>;
 }
 
 function App() {
@@ -117,11 +116,6 @@ function App() {
             </h1>
             <h2>{copy.hero.role}</h2>
             <p className="hero-intro">{copy.hero.intro}</p>
-            <div className="hero-actions">
-              <a className="button button-dark" href="#home-decor">
-                {copy.hero.primaryCta} <Arrow down />
-              </a>
-            </div>
           </div>
 
           <figure className="hero-art">
