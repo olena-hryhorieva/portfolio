@@ -21,6 +21,10 @@
   margin-bottom: clamp(30px, 5vw, 54px);
 }
 
+.selected-work-title-group {
+  min-width: 0;
+}
+
 .selected-work h2,
 .selected-work h3,
 .video-card h4 {
@@ -136,18 +140,17 @@
 
 #wardrobe {
   display: grid;
-  grid-column: 1 / -1;
   grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
   gap: clamp(22px, 3vw, 40px);
   align-items: center;
-  margin-top: 18px;
-  padding-top: clamp(28px, 5vw, 64px);
-  border-top: 1px solid var(--line);
 }
 
 #wardrobe .object-cover img,
 #wardrobe .object-details img {
+  width: 100%;
   aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #eae1d4;
 }
 
 #wardrobe .object-copy h3 {
@@ -237,6 +240,10 @@
 .room-gallery img {
   aspect-ratio: 4 / 3;
   object-fit: cover;
+}
+
+.berezniaky-after-photo img {
+  object-position: 50% 62%;
 }
 
 body:has(.image-viewer[open]) {

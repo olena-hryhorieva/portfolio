@@ -28,50 +28,51 @@ const copy = {
   },
   approach: {
     eyebrow: "Working method",
-    title: "From observation to object",
+    title: "From concept to specification",
     steps: [
       {
-        title: "Observe",
+        title: "Plan",
         description:
-          "A daily friction, spatial limitation, cultural reference, or remembered form.",
+          "Room dimensions, circulation clearances, functional zones, and furniture footprints laid out to scale.",
       },
       {
-        title: "Frame",
+        title: "Curate",
         description:
-          "The intended use, human interaction, scale, ergonomics, and emotional tone.",
+          "Palette, finishes, upholstery durability, lighting, and cohesive retail or trade selections aligned to the brief.",
       },
       {
-        title: "Explore",
+        title: "Verify",
         description:
-          "Silhouettes, proportions, materials, color relationships, and alternative forms.",
+          "Cross-checking real SKUs, dimensions, undertones, lead times, and budgets before anything goes to order.",
       },
       {
-        title: "Develop",
+        title: "Deliver",
         description:
-          "A clearer concept ready for feedback, 3D development, prototyping, or production dialogue.",
+          "Structured FF&E schedules, vendor links, and clear presentation decks ready for studio review and procurement.",
       },
     ],
   },
   about: {
     eyebrow: "About",
-    title: "A visual eye moving toward tangible form.",
+    title: "Material sensibility backed by operational precision.",
     paragraphs: [
-      "My ideas often begin with an observation, a cultural reference, or a form captured in a quick sketch. I then develop the concept through its intended use, silhouette, ergonomics, and possible materials.",
-      "My work combines hand sketches, concept modeling in 3D software, and AI-assisted visualization. I use standalone images and room scenes to study how a product’s proportions, materials and finishes read in context.",
-      "My background in visual styling, international textile & material sourcing, and U.S. luxury retail informs how I evaluate color, fabric feel and proportions. For room projects, I pair concept visuals with real shoppable sourcing and short makeover videos.",
+      "I bridge visual curation and studio procurement—pairing material sensibility, spatial balance, and clear 2D layouts with structured FF&E schedules, verified U.S. retail sourcing, and accurate budgeting.",
+      "Before focusing on residential interiors and FF&E coordination, I spent over five years managing international imports and supply-chain operations—including three years inside an active interior design studio coordinating custom furniture and architectural wood orders, followed by luxury brand coordination in Kyiv and Paris and three years supervising luxury retail operations in Los Angeles.",
+      "Alongside residential space planning and sourcing, I continue developing original furniture and lighting sketches and use basic 3D layouts (SketchUp and Blender) plus AI-assisted visuals strictly as early concept references.",
     ],
     skillsLabel: "Core strengths and tools",
     skills: [
-      "Concept development",
-      "Hand sketching",
-      "Material & color research",
-      "Spatial problem solving",
-      "3D concept development",
+      "FF&E scheduling & procurement",
+      "Scaled 2D space planning",
+      "Material & finish curation",
+      "Vendor & delivery coordination",
+      "SketchUp & Blender (Basic 3D)",
+      "Studio Designer & Programa (familiarity)",
     ],
   },
   contact: {
     eyebrow: "Contact",
-    title: "From an idea to a thoughtful object.",
+    title: "Ready to support your next interior project.",
   },
   footer: {
     copyright: "© 2026 Olena Hryhorieva",

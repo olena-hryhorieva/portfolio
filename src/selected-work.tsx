@@ -5,6 +5,7 @@ const images = "images/selected/";
 
 const t = {
   furniture: "Furniture and lighting",
+  furnitureDescription: "Original furniture and lighting concepts developed from my hand sketches, visualized as standalone objects and placed in concept interiors.",
   portfolio: "Download the Home Decor selection (PDF)",
   lamp: "Lace Shade Table Lamp",
   lampDescription: "A bronze-toned base and a lace shade that casts a soft pattern of light. I developed the design from a hand sketch and explored it as a standalone object and in a living room.",
@@ -189,18 +190,21 @@ export function SelectedWork({ asset }: {
         { file: "floral-table-detail", alt: t.tableDetail, caption: t.tableDetail },
       ],
     },
-    {
-      id: "wardrobe", title: t.wardrobe, description: t.wardrobeDescription,
-      main: { file: "quiet-gallery-front", alt: t.wardrobeFront, caption: t.concept },
-      details: [
-        { file: "quiet-gallery-glazed-wall", alt: t.wardrobeGlazedWall, caption: t.wardrobeGlazedWall },
-        { file: "quiet-gallery-room", alt: t.wardrobeRoom, caption: t.wardrobeRoom },
-        { file: "quiet-gallery-layout-en", alt: t.wardrobeLayout, caption: t.wardrobeLayout },
-        { file: "quiet-gallery-materials-en", alt: t.wardrobeMaterials, caption: t.wardrobeMaterials },
-      ],
-      pdf: "files/olena-hryhorieva-quiet-gallery-wardrobe-en.pdf",
-    },
   ];
+  const wardrobeProject = {
+    id: "wardrobe",
+    title: t.wardrobe,
+    description: t.wardrobeDescription,
+    main: { file: "quiet-gallery-front", alt: t.wardrobeFront, caption: t.concept } as Photo,
+    details: [
+      { file: "quiet-gallery-glazed-wall", alt: t.wardrobeGlazedWall, caption: t.wardrobeGlazedWall },
+      { file: "quiet-gallery-room", alt: t.wardrobeRoom, caption: t.wardrobeRoom },
+      { file: "quiet-gallery-layout-en", alt: t.wardrobeLayout, caption: t.wardrobeLayout },
+      { file: "quiet-gallery-materials-en", alt: t.wardrobeMaterials, caption: t.wardrobeMaterials },
+    ] as Photo[],
+    pdf: "files/olena-hryhorieva-quiet-gallery-wardrobe-en.pdf",
+  };
+  const wardrobePhotos = [wardrobeProject.main, ...wardrobeProject.details];
   const beachCondoPages: Photo[] = [
     { file: "beach-condo-overview", alt: t.beachCondoOverview, caption: t.beachCondoOverview, dimensions: { width: 1684, height: 1191 } },
     { file: "beach-condo-plan", alt: t.beachCondoPlan, caption: t.beachCondoPlan, dimensions: { width: 1684, height: 1191 } },
@@ -247,45 +251,43 @@ export function SelectedWork({ asset }: {
             {beachCondoPages.map((_, index) => renderPhoto(beachCondoPages, index))}
           </div>
         </article>
+        <article className="room-case" id="wardrobe">
+          {renderPhoto(wardrobePhotos, 0, "object-cover")}
+          <div className="object-copy">
+            <h3>{wardrobeProject.title}</h3>
+            <p>{wardrobeProject.description}</p>
+            <div className="object-pdf-links">
+              <a className="small-link" href={asset(wardrobeProject.pdf)} target="_blank" rel="noreferrer">
+                {t.wardrobeView} <span aria-hidden="true">↗</span>
+              </a>
+              <a className="small-link" href={asset(wardrobeProject.pdf)} download>
+                {t.wardrobeDownload} <span aria-hidden="true">↓</span>
+              </a>
+            </div>
+          </div>
+          <div className="object-details">
+            {wardrobeProject.details.map((_, index) => renderPhoto(wardrobePhotos, index + 1))}
+          </div>
+        </article>
         <article className="room-case" id="berezniaky">
           <h3>{t.apartment}</h3>
           <p>{t.apartmentDescription}</p>
           <p className="room-result">{t.rentalResult}</p>
           <div className="room-gallery">
-            {rooms.map((_, index) => renderPhoto(apartmentPhotos, index))}
+            {rooms.map((_, index) => renderPhoto(apartmentPhotos, index, index === 2 ? "berezniaky-after-photo" : undefined))}
           </div>
           <div className="room-detail-gallery">
             {roomDetails.map((_, index) => renderPhoto(apartmentPhotos, rooms.length + index))}
           </div>
         </article>
-        <div className="video-section" id="makeover-videos">
-          <h3>{t.videos}</h3>
-          <p>{t.videosDescription}</p>
-          <div className="video-gallery">
-            {videos.map((clip) => (
-              <article className="video-card" key={clip.file}>
-                {/* eslint-disable-next-line jsx-a11y/media-has-caption -- Both videos have burned-in English captions. */}
-                <video
-                  aria-label={clip.title}
-                  controls
-                  playsInline
-                  preload="none"
-                  poster={asset(`${images}${clip.file}-cover.webp`)}
-                >
-                  <source src={asset(`videos/${clip.file}.mp4`)} type="video/mp4" />
-                  <a href={asset(`videos/${clip.file}.mp4`)}>{t.videoFallback}</a>
-                </video>
-                <h4>{clip.title}</h4>
-                <p>{clip.description}</p>
-              </article>
-            ))}
-          </div>
-        </div>
       </section>
 
       <section className="selected-work section-shell" id="home-decor" aria-labelledby="home-decor-title">
         <div className="selected-work-heading">
-          <h2 id="home-decor-title">{t.furniture}</h2>
+          <div className="selected-work-title-group">
+            <h2 id="home-decor-title">{t.furniture}</h2>
+            <p>{t.furnitureDescription}</p>
+          </div>
           <a className="small-link" href={asset("files/olena-hryhorieva-home-decor-selection.pdf")} download>
             {t.portfolio} <span aria-hidden="true">↓</span>
           </a>
@@ -316,6 +318,34 @@ export function SelectedWork({ asset }: {
               </article>
             );
           })}
+        </div>
+      </section>
+
+      <section className="selected-work section-shell" id="makeover-videos" aria-labelledby="makeover-videos-title">
+        <div className="selected-work-heading">
+          <div className="selected-work-title-group">
+            <h2 id="makeover-videos-title">{t.videos}</h2>
+            <p>{t.videosDescription}</p>
+          </div>
+        </div>
+        <div className="video-gallery">
+          {videos.map((clip) => (
+            <article className="video-card" key={clip.file}>
+              {/* eslint-disable-next-line jsx-a11y/media-has-caption -- Both videos have burned-in English captions. */}
+              <video
+                aria-label={clip.title}
+                controls
+                playsInline
+                preload="none"
+                poster={asset(`${images}${clip.file}-cover.webp`)}
+              >
+                <source src={asset(`videos/${clip.file}.mp4`)} type="video/mp4" />
+                <a href={asset(`videos/${clip.file}.mp4`)}>{t.videoFallback}</a>
+              </video>
+              <h4>{clip.title}</h4>
+              <p>{clip.description}</p>
+            </article>
+          ))}
         </div>
       </section>
 
