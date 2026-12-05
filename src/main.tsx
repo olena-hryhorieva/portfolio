@@ -57,17 +57,8 @@ const copy = {
     title: "Warmth, proportion, and spaces designed to be lived in.",
     paragraphs: [
       "I’m drawn to how a room feels the moment you step into it—the light across natural textures, the warmth of color, and the quiet comfort that comes when beauty and everyday functionality are in balance.",
-      "My eye for proportion, materials, and visual harmony grew through years across international design, textiles, and luxury retail—from working inside an interior design studio with architectural wood and custom furniture to styling spaces and advising clients on tactile details. Today I pair that visual instinct with scaled 2D space planning, curated material palettes, and structured FF&E sourcing so every concept can become a real, livable room.",
-      "Alongside residential interiors, I continue sketching original lighting and furniture ideas, using basic 3D layouts and AI-assisted concept visuals to explore how silhouettes, tones, and daylight work together in context.",
-    ],
-    skillsLabel: "Core strengths and tools",
-    skills: [
-      "Interior styling & spatial balance",
-      "Color, material & finish curation",
-      "Scaled 2D space planning",
-      "FF&E scheduling & retail sourcing",
-      "SketchUp & Blender (Basic 3D)",
-      "Studio Designer & Programa (familiarity)",
+      "My aesthetic is rooted in the classical ideal of kalokagathia, where beauty and practical purpose are inseparable, and in the human-scaled harmony embodied by the Vitruvian ideal. When forms, light, and materials are tuned to human proportion, a space feels calm, intuitive, and effortlessly livable.",
+      "I have a deep admiration for classical antiquity—its clarity of form, quiet restraint, and enduring materials—and I love weaving that timeless sense of order into contemporary interiors.",
     ],
   },
   contact: {
@@ -157,11 +148,6 @@ function App() {
             {copy.about.paragraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
-            <ul className="skill-list" aria-label={copy.about.skillsLabel}>
-              {copy.about.skills.map((skill) => (
-                <li key={skill}>{skill}</li>
-              ))}
-            </ul>
           </div>
         </section>
 
