@@ -24,7 +24,7 @@ const copy = {
     role: "Interior Stylist & FF&E Coordinator",
     intro:
       "Turning interior concepts into real rooms — pairing material sensibility and concept boards with scaled floor plans, retail sourcing, and clear budgets for design studios and residential spaces.",
-    portraitAlt: "Olena Hryhorieva at her desk with a furniture sketch",
+    portraitAlt: "Olena Hryhorieva at her desk with an interior floor plan",
   },
   approach: {
     eyebrow: "Working method",
@@ -97,8 +97,8 @@ function App() {
           OH
         </a>
         <nav aria-label="Primary navigation">
-          <a href="#home-decor">{copy.nav.work}</a>
           <a href="#interiors">{copy.nav.interiors}</a>
+          <a href="#home-decor">{copy.nav.work}</a>
           <a className="approach-link" href="#approach">{copy.nav.approach}</a>
           <a href="#about">{copy.nav.about}</a>
           {!workOnly && <a href="#contact">{copy.nav.contact}</a>}

@@ -29,7 +29,16 @@ const t = {
   wardrobeDownload: "Download PDF",
   concept: "AI-assisted visualization",
   sketch: "Original hand sketch",
-  interiors: "Interior styling",
+  interiors: "Interiors & FF&E",
+  beachCondo: "Beach Condo — Laguna Beach, CA",
+  beachCondoDescription: "A coastal modern living room refresh for a 13′ × 14′ guest-ready condo, pairing a scaled 2D space plan and FF&E concept board with verified U.S. retail SKUs, dimensions, and a $6,358.55 budget within a $7,000 target.",
+  beachCondoMeta: "13′ × 14′ (182 sq ft) · 21 specified items · $6,358.55 FF&E estimate",
+  beachCondoOverview: "Before & after concept overview",
+  beachCondoPlan: "Scaled 2D space plan (13′ × 14′)",
+  beachCondoBoard: "FF&E concept board",
+  beachCondoSchedule: "FF&E schedule & budget summary",
+  viewPdf: "View full case study (PDF)",
+  downloadPdf: "Download PDF",
   apartment: "Kyiv Rental Apartment",
   apartmentDescription: "I prepared this Kyiv apartment for rental in 2019 by refreshing the existing furniture with textiles, lighting and decor. I had designed the kitchen during an earlier renovation. These are archival photos of the actual apartment.",
   rentalResult: "Rented on the second viewing at 20% above market rent.",
@@ -192,6 +201,12 @@ export function SelectedWork({ asset }: {
       pdf: "files/olena-hryhorieva-quiet-gallery-wardrobe-en.pdf",
     },
   ];
+  const beachCondoPages: Photo[] = [
+    { file: "beach-condo-overview", alt: t.beachCondoOverview, caption: t.beachCondoOverview, dimensions: { width: 1684, height: 1191 } },
+    { file: "beach-condo-plan", alt: t.beachCondoPlan, caption: t.beachCondoPlan, dimensions: { width: 1684, height: 1191 } },
+    { file: "beach-condo-board", alt: t.beachCondoBoard, caption: t.beachCondoBoard, dimensions: { width: 1684, height: 1191 } },
+    { file: "beach-condo-schedule", alt: t.beachCondoSchedule, caption: t.beachCondoSchedule, dimensions: { width: 1684, height: 1191 } },
+  ];
   const rooms: Photo[] = [
     { file: "berezniaky-before", alt: t.before, caption: t.before },
     { file: "berezniaky-cleared", alt: t.cleared, caption: t.cleared },
@@ -212,46 +227,26 @@ export function SelectedWork({ asset }: {
 
   return (
     <>
-      <section className="selected-work section-shell" id="home-decor" aria-labelledby="home-decor-title">
-        <div className="selected-work-heading">
-          <h2 id="home-decor-title">{t.furniture}</h2>
-          <a className="small-link" href={asset("files/olena-hryhorieva-home-decor-selection.pdf")} download>
-            {t.portfolio} <span aria-hidden="true">↓</span>
-          </a>
-        </div>
-        <div className="object-gallery">
-          {objects.map((project) => {
-            const photos = [project.main, ...project.details];
-            return (
-              <article className="object-card" key={project.id} id={project.id}>
-                {renderPhoto(photos, 0, "object-cover")}
-                <div className="object-copy">
-                  <h3>{project.title}</h3>
-                  <p>{project.description}</p>
-                  {project.pdf && (
-                    <div className="object-pdf-links">
-                      <a className="small-link" href={asset(project.pdf)} target="_blank" rel="noreferrer">
-                        {t.wardrobeView} <span aria-hidden="true">↗</span>
-                      </a>
-                      <a className="small-link" href={asset(project.pdf)} download>
-                        {t.wardrobeDownload} <span aria-hidden="true">↓</span>
-                      </a>
-                    </div>
-                  )}
-                </div>
-                <div className="object-details">
-                  {project.details.map((_, index) => renderPhoto(photos, index + 1))}
-                </div>
-              </article>
-            );
-          })}
-        </div>
-      </section>
-
       <section className="selected-work section-shell" id="interiors" aria-labelledby="interiors-title">
         <div className="selected-work-heading">
           <h2 id="interiors-title">{t.interiors}</h2>
         </div>
+        <article className="room-case" id="beach-condo">
+          <h3>{t.beachCondo}</h3>
+          <p>{t.beachCondoDescription}</p>
+          <p className="room-result">{t.beachCondoMeta}</p>
+          <div className="object-pdf-links">
+            <a className="small-link" href={asset("files/olena-hryhorieva-beach-condo-case-study.pdf")} target="_blank" rel="noreferrer">
+              {t.viewPdf} <span aria-hidden="true">↗</span>
+            </a>
+            <a className="small-link" href={asset("files/olena-hryhorieva-beach-condo-case-study.pdf")} download>
+              {t.downloadPdf} <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+          <div className="case-study-grid">
+            {beachCondoPages.map((_, index) => renderPhoto(beachCondoPages, index))}
+          </div>
+        </article>
         <article className="room-case" id="berezniaky">
           <h3>{t.apartment}</h3>
           <p>{t.apartmentDescription}</p>
@@ -285,6 +280,42 @@ export function SelectedWork({ asset }: {
               </article>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="selected-work section-shell" id="home-decor" aria-labelledby="home-decor-title">
+        <div className="selected-work-heading">
+          <h2 id="home-decor-title">{t.furniture}</h2>
+          <a className="small-link" href={asset("files/olena-hryhorieva-home-decor-selection.pdf")} download>
+            {t.portfolio} <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+        <div className="object-gallery">
+          {objects.map((project) => {
+            const photos = [project.main, ...project.details];
+            return (
+              <article className="object-card" key={project.id} id={project.id}>
+                {renderPhoto(photos, 0, "object-cover")}
+                <div className="object-copy">
+                  <h3>{project.title}</h3>
+                  <p>{project.description}</p>
+                  {project.pdf && (
+                    <div className="object-pdf-links">
+                      <a className="small-link" href={asset(project.pdf)} target="_blank" rel="noreferrer">
+                        {t.wardrobeView} <span aria-hidden="true">↗</span>
+                      </a>
+                      <a className="small-link" href={asset(project.pdf)} download>
+                        {t.wardrobeDownload} <span aria-hidden="true">↓</span>
+                      </a>
+                    </div>
+                  )}
+                </div>
+                <div className="object-details">
+                  {project.details.map((_, index) => renderPhoto(photos, index + 1))}
+                </div>
+              </article>
+            );
+          })}
         </div>
       </section>
 

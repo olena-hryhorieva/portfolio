@@ -5,6 +5,7 @@
 
 #home-decor,
 #interiors,
+#beach-condo,
 #berezniaky,
 #makeover-videos,
 .object-card {
@@ -82,6 +83,21 @@
 .room-gallery {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   margin-top: 26px;
+}
+
+.case-study-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 2.5vw, 28px);
+  margin-top: 26px;
+}
+
+.case-study-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  background: #faf8f3;
 }
 
 .room-detail-gallery {
@@ -333,7 +349,8 @@ body:has(.image-viewer[open]) {
 
 @media (max-width: 700px) {
   .object-gallery,
-  .room-gallery {
+  .room-gallery,
+  .case-study-grid {
     grid-template-columns: 1fr;
     gap: 32px;
   }
