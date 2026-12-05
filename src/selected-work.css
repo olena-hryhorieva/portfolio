@@ -242,10 +242,6 @@
   object-fit: cover;
 }
 
-.berezniaky-after-photo img {
-  object-position: 50% 62%;
-}
-
 body:has(.image-viewer[open]) {
   overflow: hidden;
 }

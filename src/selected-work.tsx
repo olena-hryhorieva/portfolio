@@ -274,7 +274,7 @@ export function SelectedWork({ asset }: {
           <p>{t.apartmentDescription}</p>
           <p className="room-result">{t.rentalResult}</p>
           <div className="room-gallery">
-            {rooms.map((_, index) => renderPhoto(apartmentPhotos, index, index === 2 ? "berezniaky-after-photo" : undefined))}
+            {rooms.map((_, index) => renderPhoto(apartmentPhotos, index))}
           </div>
           <div className="room-detail-gallery">
             {roomDetails.map((_, index) => renderPhoto(apartmentPhotos, rooms.length + index))}
