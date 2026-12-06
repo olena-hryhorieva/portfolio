@@ -314,11 +314,49 @@ body:has(.image-viewer[open]) {
   max-height: max(580px, calc(100dvh - 100px));
 }
 
+.image-viewer-media {
+  position: relative;
+  justify-self: center;
+  width: min(100%, calc(min(74dvh, max(1px, calc(100dvh - 178px))) * var(--media-ratio)));
+  aspect-ratio: var(--media-ratio);
+}
+
+.image-viewer-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+.image-viewer-hotspots {
+  position: absolute;
+  inset: 0;
+}
+
+.image-viewer-hotspot {
+  position: absolute;
+  display: block;
+  border-radius: 3px;
+  transition: background-color 140ms ease, box-shadow 140ms ease;
+}
+
+.image-viewer-hotspot:hover,
+.image-viewer-hotspot:focus-visible {
+  background: #1f4d3f18;
+  box-shadow: inset 0 0 0 1.5px #1f4d3f88;
+  outline: none;
+}
+
 .image-viewer-caption {
   margin-top: 8px;
   color: var(--muted);
   font-size: 14px;
   text-align: center;
+}
+
+.image-viewer-hint {
+  color: var(--ink);
+  margin-top: 2px;
 }
 
 .image-viewer-caption small {
@@ -376,6 +414,11 @@ body:has(.image-viewer[open]) {
   .image-viewer img {
     height: auto;
     max-height: min(68dvh, max(1px, calc(100dvh - 164px)));
+  }
+
+  .image-viewer-media img {
+    height: 100%;
+    max-height: none;
   }
 
   .video-gallery {

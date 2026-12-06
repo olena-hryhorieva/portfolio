@@ -1,4 +1,9 @@
-import { useRef, useState, type TouchEvent } from "react";
+import { useRef, useState, type CSSProperties, type TouchEvent } from "react";
+import {
+  BEACH_CONDO_BOARD_HOTSPOTS,
+  BEACH_CONDO_SCHEDULE_HOTSPOTS,
+  type PhotoHotspot,
+} from "./beach-condo-links";
 import "./selected-work.css";
 
 const images = "images/selected/";
@@ -56,6 +61,7 @@ const t = {
   close: "Close image",
   previous: "Previous image",
   next: "Next image",
+  hotspotHint: "Click any item or supplier link to open product page ↗",
   videos: "Room makeover videos",
   videosDescription: "Two short videos show different ways to refresh the same bedroom. Both use AI-assisted concept images to illustrate the proposed changes.",
   olive: "Warm Olive Bedroom",
@@ -70,6 +76,7 @@ type Photo = {
   alt: string;
   caption?: string;
   dimensions?: { width: number; height: number };
+  hotspots?: readonly PhotoHotspot[];
 };
 type GalleryPosition = { photos: readonly Photo[]; index: number };
 
@@ -208,8 +215,20 @@ export function SelectedWork({ asset }: {
   const beachCondoPages: Photo[] = [
     { file: "beach-condo-overview", alt: t.beachCondoOverview, caption: t.beachCondoOverview, dimensions: { width: 1684, height: 1191 } },
     { file: "beach-condo-plan", alt: t.beachCondoPlan, caption: t.beachCondoPlan, dimensions: { width: 1684, height: 1191 } },
-    { file: "beach-condo-board", alt: t.beachCondoBoard, caption: t.beachCondoBoard, dimensions: { width: 1684, height: 1191 } },
-    { file: "beach-condo-schedule", alt: t.beachCondoSchedule, caption: t.beachCondoSchedule, dimensions: { width: 1684, height: 1191 } },
+    {
+      file: "beach-condo-board",
+      alt: t.beachCondoBoard,
+      caption: t.beachCondoBoard,
+      dimensions: { width: 1684, height: 1191 },
+      hotspots: BEACH_CONDO_BOARD_HOTSPOTS,
+    },
+    {
+      file: "beach-condo-schedule",
+      alt: t.beachCondoSchedule,
+      caption: t.beachCondoSchedule,
+      dimensions: { width: 1684, height: 1191 },
+      hotspots: BEACH_CONDO_SCHEDULE_HOTSPOTS,
+    },
   ];
   const rooms: Photo[] = [
     { file: "berezniaky-before", alt: t.before, caption: t.before },
@@ -373,21 +392,60 @@ export function SelectedWork({ asset }: {
               {hasMultiplePhotos && (
                 <button className="image-viewer-button image-viewer-previous" type="button" aria-label={t.previous} onClick={() => changePhoto(-1)}>←</button>
               )}
-              <img
-                src={photoUrl(selectedPhoto)}
-                alt={selectedPhoto.alt}
-                draggable={false}
-                onTouchStart={hasMultiplePhotos ? startSwipe : undefined}
-                onTouchEnd={hasMultiplePhotos ? endSwipe : undefined}
-                onTouchCancel={() => { touchStart.current = null; }}
-              />
+              {selectedPhoto.hotspots?.length && selectedPhoto.dimensions ? (
+                <div
+                  className="image-viewer-media"
+                  style={{ "--media-ratio": `${selectedPhoto.dimensions.width} / ${selectedPhoto.dimensions.height}` } as CSSProperties}
+                >
+                  <img
+                    src={photoUrl(selectedPhoto)}
+                    alt={selectedPhoto.alt}
+                    width={selectedPhoto.dimensions.width}
+                    height={selectedPhoto.dimensions.height}
+                    draggable={false}
+                    onTouchStart={hasMultiplePhotos ? startSwipe : undefined}
+                    onTouchEnd={hasMultiplePhotos ? endSwipe : undefined}
+                    onTouchCancel={() => { touchStart.current = null; }}
+                  />
+                  <div className="image-viewer-hotspots">
+                    {selectedPhoto.hotspots.map((spot) => (
+                      <a
+                        key={`${spot.label}-${spot.top}-${spot.left}`}
+                        className="image-viewer-hotspot"
+                        href={spot.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`Open ${spot.label} in a new tab`}
+                        title={`${spot.label} ↗`}
+                        style={{
+                          left: `${spot.left}%`,
+                          top: `${spot.top}%`,
+                          width: `${spot.width}%`,
+                          height: `${spot.height}%`,
+                        }}
+                        onClick={(event) => event.stopPropagation()}
+                      />
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <img
+                  src={photoUrl(selectedPhoto)}
+                  alt={selectedPhoto.alt}
+                  draggable={false}
+                  onTouchStart={hasMultiplePhotos ? startSwipe : undefined}
+                  onTouchEnd={hasMultiplePhotos ? endSwipe : undefined}
+                  onTouchCancel={() => { touchStart.current = null; }}
+                />
+              )}
               {hasMultiplePhotos && (
                 <button className="image-viewer-button image-viewer-next" type="button" aria-label={t.next} onClick={() => changePhoto(1)}>→</button>
               )}
             </div>
-            {(selectedPhoto.caption || hasMultiplePhotos) && (
+            {(selectedPhoto.caption || hasMultiplePhotos || selectedPhoto.hotspots?.length) && (
               <figcaption className="image-viewer-caption" aria-live="polite">
                 {selectedPhoto.caption}
+                {selectedPhoto.hotspots?.length ? <small className="image-viewer-hint">{t.hotspotHint}</small> : null}
                 {hasMultiplePhotos && <small>{position.index + 1} / {position.photos.length}</small>}
               </figcaption>
             )}
